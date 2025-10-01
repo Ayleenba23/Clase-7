@@ -1,0 +1,81 @@
+<!doctype html> 
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejemplo</title>
+  <style>
+    * {
+      margin: 0; 
+      padding: 0;
+    }
+    #banana {
+      width: 800px;
+      margin: 0 auto;
+      background: pink;
+    }
+    #banana div.card {  
+      border: 1px solid black;
+      width: calc(46% - 2px);
+      padding: 1%;
+      margin: 1%;
+      float: left;
+      background: white;
+    }
+    #banana .fin { 
+      width: 100%;
+      clear: both;
+      background: deeppink;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="banana"></div>
+
+  <script>
+    const trabajos = [ 
+      {
+        title: "mi super trabajo",
+        category: "UX",
+        photo: "https://picsum.photos/200/300?grayscale",
+        description: "Fotos de paisajes muy lindos, sacadas para tal curso"
+      },
+      {
+        title: "mi super trabajo",
+        category: "UX",
+        photo: "https://picsum.photos/seed/picsum/200/300",
+        description: "Fotos de paisajes muy lindos, sacadas para tal curso"
+      },
+      {
+        title: "mi super trabajo",
+        category: "UX",
+        photo: "https://picsum.photos/id/27/200/300",
+        description: "Fotos de paisajes muy lindos, sacadas para tal curso"
+      },
+      {
+        title: "mi super trabajo",
+        category: "UX",
+        photo: "https://picsum.photos/id/18/200/300",
+        description: "Fotos de paisajes muy lindos, sacadas para tal curso"
+      }
+    ];
+
+    const contenedor = document.querySelector("#banana");
+
+    trabajos.forEach((v) => {
+      contenedor.innerHTML += `
+        <div class="card">
+          <h1>${v.title}</h1>
+          <img src="${v.photo}" alt="Imagen de ${v.title}" />
+          <p>${v.description}</p>
+        </div>`;
+    });
+
+    contenedor.innerHTML += `<div class="fin">¡Fin!</div>`;
+  </script>
+</body>
+</html>
